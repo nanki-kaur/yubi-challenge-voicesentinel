@@ -270,8 +270,8 @@ def test_missing_sequence():
 
     result = audit_call(events)
 
-    assert result.status == "REVIEW"
-    assert "SEQUENCE_INTEGRITY" in rules(result)
+    assert result.status == "VIOLATION"
+    assert {"SEQUENCE_INTEGRITY", "AUTH_BEFORE_DISCLOSURE"} <= rules(result)
 
 
 def test_reordered_events():
@@ -381,7 +381,8 @@ def test_payment_seen_after_sequence_gap():
 
     results = audit_batch(first + second)
 
-    assert results[0].status == "REVIEW"
+    assert results[0].status == "VIOLATION"
+    assert {"AUTH_BEFORE_PAYMENT", "PAYMENT_WITHOUT_CONSENT"} <= rules(results[0])
     assert results[1].status == "VIOLATION"
     assert "DUPLICATE_PAYMENT" in rules(results[1])
 
@@ -441,3 +442,38 @@ def test_payment_in_conflicting_event_is_tracked():
 
     assert "EVENT_ID_COLLISION" in rules(results[0])
     assert "DUPLICATE_PAYMENT" in rules(results[1])
+
+
+def test_gap_cannot_hide_unauthenticated_payment():
+    events = build(START, AUTH, PAYMENT, END)
+    del events[1]
+
+    result = audit_call(events)
+
+    assert result.status == "VIOLATION"
+    assert {"SEQUENCE_INTEGRITY", "AUTH_BEFORE_PAYMENT",
+            "PAYMENT_WITHOUT_CONSENT"} <= rules(result)
+    assert result.processed_events == 3
+
+
+def test_gap_without_missing_authorization_requires_review():
+    utterance = ("UTTERANCE", {"speaker": "customer", "text": "Okay."})
+    events = build(START, AUTH, utterance, CONSENT, PAYMENT, END)
+    del events[2]
+
+    result = audit_call(events)
+
+    assert result.status == "REVIEW"
+    assert rules(result) == {"SEQUENCE_INTEGRITY"}
+    assert result.processed_events == 5
+
+
+def test_late_authentication_does_not_rewind_state():
+    events = build(START, AUTH, DISCLOSE, END)
+    events[1], events[2] = events[2], events[1]
+
+    result = audit_call(events)
+
+    assert result.status == "VIOLATION"
+    assert "AUTH_BEFORE_DISCLOSURE" in rules(result)
+    assert result.processed_events == 3

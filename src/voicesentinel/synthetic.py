@@ -37,7 +37,7 @@ SCENARIOS = {
         "REVIEW", "INCOMPLETE_CALL_END"
     ),
     "sequence_gap": (
-        "REVIEW", "SEQUENCE_INTEGRITY"
+        "VIOLATION", "AUTH_BEFORE_PAYMENT"
     ),
     "identical_replay": ("PASS", None),
 }

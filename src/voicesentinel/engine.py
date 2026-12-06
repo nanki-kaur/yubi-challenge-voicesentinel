@@ -126,7 +126,8 @@ def audit_call(
                 f"Expected {expected_sequence}, "
                 f"received {event.sequence}.",
             )
-            continue
+            if event.sequence < expected_sequence:
+                continue
 
         if (
             last_timestamp is not None
@@ -139,7 +140,7 @@ def audit_call(
             )
             continue
 
-        expected_sequence += 1
+        expected_sequence = max(expected_sequence, event.sequence + 1)
         last_timestamp = event.timestamp_ms
         processed += 1
 

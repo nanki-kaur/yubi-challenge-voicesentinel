@@ -45,8 +45,8 @@ def test_bulk_audit(client):
     assert result["completed"] == 12
     assert result["counts"] == {
         "PASS": 3,
-        "REVIEW": 2,
-        "VIOLATION": 7,
+        "REVIEW": 1,
+        "VIOLATION": 8,
     }
 
 

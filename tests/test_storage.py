@@ -130,12 +130,12 @@ def test_summary_and_filters(tmp_path):
         "total": 12,
         "counts": {
             "PASS": 3,
-            "REVIEW": 2,
-            "VIOLATION": 7,
+            "REVIEW": 1,
+            "VIOLATION": 8,
         },
     }
 
-    assert len(store.list_results("VIOLATION")) == 7
+    assert len(store.list_results("VIOLATION")) == 8
     assert len(store.list_results(limit=2)) == 2
 
 

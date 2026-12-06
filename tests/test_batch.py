@@ -48,8 +48,8 @@ def test_interleaved_conversations(tmp_path):
     assert result["calls"] == 120
     assert result["counts"] == {
         "PASS": 30,
-        "REVIEW": 20,
-        "VIOLATION": 70,
+        "REVIEW": 10,
+        "VIOLATION": 80,
     }
 
 
