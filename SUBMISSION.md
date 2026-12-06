@@ -8,7 +8,7 @@ Institution & Roll Identifier: VIT Chennai | 23BRS1337
 
 GitHub Repository Link: https://github.com/nanki-kaur/yubi-challenge-voicesentinel
 
-Target Commit Hash: [IMPLEMENTATION SHA]
+Target Commit Hash: d14b73b34a7e0cb81578ade1543cd954940714ed (implementation snapshot; final checkout SHA supplied separately)
 
 ## 1. Problem Definition
 
