@@ -67,7 +67,7 @@ PASS means no violation was detected by the executed checks. It does not certify
 | Payment scope | Amount, beneficiary and currency must match |
 | Payment uniqueness | Duplicate execution identifiers are detected |
 | Expiry | Authentication and consent have configurable lifetimes |
-| Event integrity | Missing sequences and timestamp regressions are flagged |
+| Event integrity | Forward gaps and timestamp regressions are flagged; valid subsequent events are checked without rewinding state |
 | Replay handling | Identical events are deduplicated |
 | Completeness | Missing lifecycle or language evidence requires review |
 
@@ -81,16 +81,16 @@ Each execution mode processes 100,000 synthetic conversations containing 666,666
 
 | Mode | Calls/sec | P95 latency | Total time |
 |---|---:|---:|---:|
-| Deterministic | 40,912.95 | 0.0097 ms | 2.44 s |
-| Hybrid | 3,171.46 | 0.3189 ms | 31.53 s |
-| Persistent | 1,043.60 | 1.0661 ms | 95.82 s |
+| Deterministic | 41,232.36 | 0.0098 ms | 2.43 s |
+| Hybrid | 3,237.02 | 0.3078 ms | 30.89 s |
+| Persistent | 1,099.82 | 0.9906 ms | 90.92 s |
 
 Across the defined structured scenarios:
 
 - Zero classification mismatches.
 - Zero critical false passes.
 - Zero expected rule misses.
-- Cumulative process peak RSS: 139.22 MiB.
+- Cumulative process peak RSS: 139.25 MiB.
 
 These benchmarks include synthetic event generation but exclude HTTP overhead and model training.
 
@@ -109,7 +109,7 @@ The stress evaluation exposes weaknesses involving indirect threats and contextu
 
 ## Correctness and concurrency
 
-The automated suite contains 160 tests covering:
+The automated suite contains 163 tests covering:
 
 - Strict schema validation.
 - Financial authorization invariants.
@@ -192,4 +192,4 @@ Python dependencies are locked using uv. Container base images use immutable dig
 
 The evaluation has passed on Linux ARM64 and native macOS. AMD64 execution and cold registry download timing remain unverified.
 
-The latest cached container evaluation completed in 7.284 seconds with 160 passing tests and zero sample mismatches.
+The original cached container evaluation completed in 7.284 seconds. Run `make run` to verify the revised implementation. Existing audit databases retain historical decisions; use a fresh database to re-evaluate them.

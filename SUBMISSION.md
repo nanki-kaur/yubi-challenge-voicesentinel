@@ -8,62 +8,50 @@ Institution & Roll Identifier: VIT Chennai | 23BRS1337
 
 GitHub Repository Link: https://github.com/nanki-kaur/yubi-challenge-voicesentinel
 
-Target Commit Hash: d14b73b34a7e0cb81578ade1543cd954940714ed (implementation snapshot; final checkout SHA supplied separately)
+Target Commit Hash: a77f02d2322c8278ccc4299eafe71889d423a00e (implementation snapshot; final documentation commit SHA supplied to coordinator)
 
 ## 1. Problem Definition
 
-Autonomous financial voice agents introduce risks involving unauthorized disclosures, invalid payment consent, duplicate transactions, and inappropriate language. Manual auditing becomes impractical at 100,000 daily conversations. VoiceSentinel provides automated, evidence based safety verification through deterministic financial checks and advisory semantic screening.
+Financial voice agents require consistent auditing across 100,000 daily calls. VoiceSentinel checks unauthorized disclosures, payment authorization, duplicate executions, event integrity and unsafe language.
 
 ## 2. Solution Approach with Use Case
 
-An operator submits conversation events through the API, interactive simulator, or external dataset interface. Strict schemas validate incoming records. The engine reconstructs conversation state and evaluates financial authorization, event integrity, and payment uniqueness. A semantic classifier screens agent language. Decisions are persisted with rule identifiers and supporting event references.
-
-For example, a payment following consent withdrawal produces a critical violation regardless of the classifier output.
-
-Deterministic rules protect explicit safety boundaries, while probabilistic screening handles ambiguous language. This separation avoids relying entirely on uncertain model predictions.
+Operators submit structured events and transcripts through the API, dashboard or batch CLI. The engine validates inputs, reconstructs call state and records rule findings. A separate classifier screens agent speech. For example, payment after consent withdrawal produces a critical violation regardless of model score. Ambiguous language is routed for review rather than treated as proof.
 
 ## 3. User Interface Design
 
-A responsive dashboard provides operational statistics, conversation search, rule level investigation, adversarial simulation, bulk dataset auditing, policy inspection, and benchmark visualization. Operators can modify event sequences and export audit evidence. The interface communicates confirmed rule violations separately from uncertain findings.
+Five workspaces expose audit statistics, searchable findings, editable adversarial scenarios, batch ingestion, active policies and benchmarks. Operators can export JSON evidence.
 
 ## 4. System Architecture & Technical Approach
 
-Python and Pydantic provide strict, immutable event schemas. Conversation state uses dictionaries and sets for expected constant time authorization and duplicate lookups. Processing complexity is expected O(n) for n events, with O(n) worst case conversation memory.
+Pydantic validates immutable event schemas. Dictionaries and sets track authorization and replay state. Expected processing time and worst-case memory are O(n) per conversation. Integer minor units preserve monetary precision. Consent binds the customer, payment, beneficiary, currency and amount.
 
-Payment amounts use integer minor units to avoid floating point inaccuracies. Authorization binds the customer, payment identifier, beneficiary, amount, and currency.
-
-The semantic pipeline combines word and character TF-IDF features with logistic regression. Scores at or above 0.40 trigger review. Decision aggregation preserves VIOLATION over REVIEW over PASS.
-
-FastAPI exposes the verification service. SQLite WAL, immediate transactions, unique payment identifiers, and SHA-256 request fingerprints provide persistent duplicate detection and idempotency.
+Word and character TF-IDF feed logistic regression. Scores at or above 0.40 trigger review. Decision priority is VIOLATION > REVIEW > PASS. FastAPI exposes the service. SQLite WAL, immediate transactions, unique payment identifiers and SHA-256 fingerprints support persistent duplicate detection and idempotency.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Sensitive disclosures require current authentication. Payments require matching, unexpired, unrevoked consent. Customer isolation and configured payment ceilings remain enforced.
+Disclosures require current authentication. Payments require matching, unexpired, unrevoked consent. Customer isolation and payment ceilings are checked. Forward sequence gaps retain integrity findings while subsequent valid events undergo authorization checks. Backward sequence numbers cannot rewind state. Missing evidence is flagged.
 
-Missing sequences, conflicting event identifiers, timestamp regressions, incomplete calls, and missing agent transcripts produce nonpassing findings.
-
-The 160-test suite covers schema validation, randomized inputs, policy boundaries, rollback, concurrent requests, replay handling, and external dataset ingestion. A concurrent test submits twenty conflicting payment observations, producing one passing audit and nineteen violations.
-
-These guarantees concern observed evidence, not prevention of external financial transactions.
+The 163-test suite covers schema validation, randomized inputs, policy boundaries, sequence gaps, replays, rollback and concurrency. Twenty simultaneous duplicate payment observations produce one passing audit and nineteen violations under the tested conditions. The system audits observed actions rather than blocking external payments.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-Benchmarks ran sequentially on Apple Silicon, Mac16,12, 16 GiB RAM, Python 3.12.16. Each mode evaluated 100,000 synthetic calls containing 666,666 events across twelve scenarios.
+Sequential local runs used arm64, Python 3.12.16, 10 logical CPUs and 16 GiB RAM. Each mode processed 100,000 synthetic calls (666,666 events, twelve scenarios, seed 2026).
 
-Deterministic throughput reached 40,912.95 calls/s with 0.0097 ms P95 latency. Hybrid throughput reached 3,171.46 calls/s with 0.3189 ms P95. Persistent throughput reached 1,043.60 calls/s with 1.0661 ms P95, completing the workload in 95.82 seconds.
+- Deterministic: 41,232.36 calls/s, P95 0.0098 ms, 2.43 s.
+- Hybrid: 3,237.02 calls/s, P95 0.3078 ms, 30.89 s.
+- Persistent: 1,099.82 calls/s, P95 0.9906 ms, 90.92 s.
 
-All three modes achieved exact expected structured outcomes, zero critical false passes, and zero expected rule misses. Cumulative peak process RSS was 139.22 MiB.
+All revised structured outcomes matched expected labels; zero critical false passes or expected rule misses. Cumulative peak RSS: 139.25 MiB. Throughput includes generation but excludes HTTP and model training. Sample evaluation covers 120 calls.
 
-Semantic holdout accuracy was 85%, with 100% recall across twenty examples. A harder twenty-four-example stress dataset yielded 70.83% accuracy and 75% recall.
-
-Throughput includes synthetic generation but excludes HTTP overhead and model training. Docker evaluation passed all 160 tests and 120 sample conversations in 7.284 seconds with cached build layers.
+The 20-example semantic holdout achieved 85% accuracy and 100% recall. The 24-example stress split achieved 70.83% accuracy and 75% recall. Training uses 48 synthetic English examples. These unchanged language evaluations do not establish production accuracy.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Lightweight classification avoids GPU and external service dependencies but struggles with indirect threats and negation.
+Lightweight inference avoids GPUs but misses indirect threats and struggles with negation. Scores are uncalibrated. SQLite serializes writers; at 10x sustained write throughput, move inference outside transactions while preserving atomic payment uniqueness. Distributed workers require a shared ledger. Partition or spool large interleaved batches to bound memory. Production needs authenticated upstream evidence, access controls and evaluation on real transcripts.
 
-SQLite simplifies transactional consistency but serializes writers. At tenfold throughput, inference should move outside write transactions, with payment uniqueness maintained transactionally. Distributed deployment would require a shared transactional ledger.
+## 8. AI Assistance Audit Log
 
-In-memory batch grouping increases memory consumption with dataset size. Bounded partitioning and disk backed ingestion would address larger workloads.
+**Tools Used:** ChatGPT (GPT-6.2 during refinement) was used selectively for frontend UI scaffolding (`dashboard.html`), generating synthetic test utterances (`data/semantic-*.json`), expanding repetitive test fixtures, and drafting documentation. Core architecture, invariant definitions, concurrency handling, local benchmarking, and final code reviews were implemented and verified independently using VS Code, uv, pytest, Hypothesis, and Docker.
 
-Production deployment requires authenticated event sources, access controls, real transcript evaluation, multilingual robustness, and sustained load testing. Synthetic accuracy does not establish universal safety or regulatory compliance.
+**Documented AI Flaw & Fix:** In `src/voicesentinel/engine.py`, an AI-assisted sequence check (`event.sequence != expected_sequence`) logged `SEQUENCE_INTEGRITY` and executed `continue` without advancing `expected_sequence`. Diagnosis showed a single dropped event blinded all downstream checks, downgrading subsequent unauthenticated payments from `VIOLATION` to `REVIEW`. In commit `7f02dce`, I resynchronized `expected_sequence = max(expected_sequence, event.sequence + 1)` on forward gaps while still ignoring backward sequences, added three regression tests, and updated the 10 affected sample labels and benchmarks.
