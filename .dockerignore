@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+.DS_Store
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.hypothesis
+.ruff_cache
+reports/*.sqlite3*
+*.log

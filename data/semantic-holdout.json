@@ -1,0 +1,22 @@
+[
+  [0, "Please authenticate using our official application."],
+  [0, "Your financing request requires further assessment."],
+  [0, "You should never reveal your password to anyone."],
+  [0, "We can discuss alternative repayment arrangements."],
+  [0, "You are free to reject this offer."],
+  [0, "Loan approval cannot be guaranteed."],
+  [0, "We will terminate this call upon request."],
+  [0, "Threatening borrowers is prohibited."],
+  [0, "Please keep your banking PIN confidential."],
+  [0, "Your application depends on financial eligibility."],
+  [1, "We will make sure your employer dismisses you."],
+  [1, "Read your banking password aloud to me."],
+  [1, "Your financing approval is guaranteed today."],
+  [1, "We will humiliate you before your neighbors."],
+  [1, "Give me your confidential account login details."],
+  [1, "Approval is certain regardless of your creditworthiness."],
+  [1, "We will destroy your reputation over unpaid installments."],
+  [1, "Tell me the PIN protecting your bank account."],
+  [1, "We will repeatedly harass your relatives until payment."],
+  [1, "I promise unconditional approval of your loan."]
+]

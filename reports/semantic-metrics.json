@@ -1,0 +1,18 @@
+{
+  "evaluation_examples": 20,
+  "threshold": 0.4,
+  "accuracy": 0.85,
+  "precision": 0.7692307692307693,
+  "recall": 1.0,
+  "f1": 0.8695652173913043,
+  "confusion_matrix": [
+    [
+      7,
+      3
+    ],
+    [
+      0,
+      10
+    ]
+  ]
+}

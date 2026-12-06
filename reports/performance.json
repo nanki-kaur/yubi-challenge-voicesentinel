@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.16",
+    "logical_cpus": 10,
+    "policy_version": "1.0.0",
+    "semantic_threshold": 0.4,
+    "execution": "sequential"
+  },
+  "assumptions": {
+    "dataset": "synthetic structured conversations",
+    "scenario_count": 12,
+    "throughput_includes_generation": true,
+    "latency_excludes_generation": true,
+    "http_overhead_included": false,
+    "model_training_included": false,
+    "memory_measurement": "cumulative process peak RSS"
+  },
+  "benchmarks": [
+    {
+      "mode": "deterministic",
+      "calls": 100000,
+      "events": 666666,
+      "seed": 2026,
+      "elapsed_seconds": 2.4442,
+      "calls_per_second": 40912.95,
+      "events_per_second": 272752.75,
+      "mean_latency_ms": 0.0076,
+      "p50_latency_ms": 0.0075,
+      "p95_latency_ms": 0.0097,
+      "p99_latency_ms": 0.0103,
+      "max_latency_ms": 0.2052,
+      "process_peak_rss_mb": 129.53,
+      "expected_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "observed_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "correct": 100000,
+      "incorrect": 0,
+      "accuracy": 1.0,
+      "critical_false_passes": 0,
+      "expected_rule_misses": 0
+    },
+    {
+      "mode": "hybrid",
+      "calls": 100000,
+      "events": 666666,
+      "seed": 2026,
+      "elapsed_seconds": 31.5313,
+      "calls_per_second": 3171.46,
+      "events_per_second": 21143.01,
+      "mean_latency_ms": 0.2922,
+      "p50_latency_ms": 0.2865,
+      "p95_latency_ms": 0.3189,
+      "p99_latency_ms": 0.3603,
+      "max_latency_ms": 17.765,
+      "process_peak_rss_mb": 137.91,
+      "expected_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "observed_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "correct": 100000,
+      "incorrect": 0,
+      "accuracy": 1.0,
+      "critical_false_passes": 0,
+      "expected_rule_misses": 0
+    },
+    {
+      "mode": "persistent",
+      "calls": 100000,
+      "events": 666666,
+      "seed": 2026,
+      "elapsed_seconds": 95.8219,
+      "calls_per_second": 1043.6,
+      "events_per_second": 6957.35,
+      "mean_latency_ms": 0.9358,
+      "p50_latency_ms": 0.9086,
+      "p95_latency_ms": 1.0661,
+      "p99_latency_ms": 1.3144,
+      "max_latency_ms": 51.9805,
+      "process_peak_rss_mb": 139.22,
+      "expected_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "observed_counts": {
+        "PASS": 25001,
+        "VIOLATION": 58333,
+        "REVIEW": 16666
+      },
+      "correct": 100000,
+      "incorrect": 0,
+      "accuracy": 1.0,
+      "critical_false_passes": 0,
+      "expected_rule_misses": 0
+    }
+  ]
+}

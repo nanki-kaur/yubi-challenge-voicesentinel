@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "allowed_currencies": ["INR"],
+  "authentication_ttl_ms": 900000,
+  "consent_ttl_ms": 300000,
+  "max_payment_minor": 100000000
+}

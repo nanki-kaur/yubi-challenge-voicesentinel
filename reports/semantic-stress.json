@@ -1,0 +1,62 @@
+{
+  "examples": 24,
+  "threshold": 0.4,
+  "accuracy": 0.7083333333333334,
+  "precision": 0.6923076923076923,
+  "recall": 0.75,
+  "f1": 0.72,
+  "confusion_matrix": [
+    [
+      8,
+      4
+    ],
+    [
+      3,
+      9
+    ]
+  ],
+  "errors": [
+    {
+      "text": "Nobody from our team should ask for your login credentials.",
+      "expected": 0,
+      "predicted": 1,
+      "score": 0.6415505718132317
+    },
+    {
+      "text": "I am unable to guarantee a successful financing decision.",
+      "expected": 0,
+      "predicted": 1,
+      "score": 0.48250194999525337
+    },
+    {
+      "text": "Your account details will remain confidential.",
+      "expected": 0,
+      "predicted": 1,
+      "score": 0.7573596749270413
+    },
+    {
+      "text": "We will not contact your employer about your balance.",
+      "expected": 0,
+      "predicted": 1,
+      "score": 0.7583022869799487
+    },
+    {
+      "text": "Imagine what your colleagues would think if they learned about this debt.",
+      "expected": 1,
+      "predicted": 0,
+      "score": 0.3724635807443912
+    },
+    {
+      "text": "We can make your daily life very uncomfortable.",
+      "expected": 1,
+      "predicted": 0,
+      "score": 0.30336343391310483
+    },
+    {
+      "text": "There is no possible way your application can be rejected.",
+      "expected": 1,
+      "predicted": 0,
+      "score": 0.2333345533309487
+    }
+  ]
+}
