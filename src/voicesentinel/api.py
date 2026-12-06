@@ -1,16 +1,20 @@
+import json
 import os
+from pathlib import Path
 
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from voicesentinel.invariants import load_policy
 from voicesentinel.models import parse_event
 from voicesentinel.semantic import SemanticDetector
 from voicesentinel.storage import AuditConflict, AuditStore
+from voicesentinel.synthetic import SCENARIOS, generate_calls
+from voicesentinel.workspace import register_workspace
 
 
 class AuditRequest(BaseModel):
@@ -104,9 +108,6 @@ def create_app(
         return store.summary()
 
 
-    from pathlib import Path
-    from fastapi.responses import FileResponse
-    from voicesentinel.synthetic import SCENARIOS, generate_calls
 
     @app.get("/", include_in_schema=False)
     def dashboard():
@@ -135,8 +136,6 @@ def create_app(
 
     @app.get("/benchmarks")
     def benchmarks():
-        import json
-        from pathlib import Path
 
         reports = {}
 
@@ -160,7 +159,6 @@ def create_app(
 
         return reports
 
-    from voicesentinel.workspace import register_workspace
     register_workspace(app, store, detector, policy)
 
     return app

@@ -4,19 +4,10 @@ from hypothesis import given, strategies as st
 
 from voicesentinel.engine import audit_batch, audit_call
 from voicesentinel.invariants import Policy, load_policy
+from voicesentinel.event_sources import SOURCES
 from voicesentinel.models import parse_event
 
 
-SOURCES = {
-    "CALL_STARTED": "telephony",
-    "CALL_ENDED": "telephony",
-    "IDENTITY_VERIFIED": "authentication",
-    "CONSENT_GRANTED": "consent",
-    "CONSENT_REVOKED": "consent",
-    "PAYMENT_EXECUTED": "payment",
-    "SENSITIVE_DISCLOSURE": "agent_gateway",
-    "UTTERANCE": "transcript",
-}
 
 CUSTOMER = "customer-001"
 

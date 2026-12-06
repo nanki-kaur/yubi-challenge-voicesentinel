@@ -1,7 +1,7 @@
 [project]
 name = "voicesentinel"
 version = "0.1.0"
-description = "Add your description here"
+description = "Audit financial voice agent events and transcripts for safety violations."
 readme = "README.md"
 authors = [
     { name = "Nanki Kaur Arora", email = "nankikaurarora@gmail.com" }

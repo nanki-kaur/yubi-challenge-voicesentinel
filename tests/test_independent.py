@@ -2,19 +2,10 @@ import pytest
 
 from voicesentinel.engine import audit_call
 from voicesentinel.invariants import Policy
+from voicesentinel.event_sources import SOURCES
 from voicesentinel.models import parse_event
 
 
-SOURCES = {
-    "CALL_STARTED": "telephony",
-    "CALL_ENDED": "telephony",
-    "IDENTITY_VERIFIED": "authentication",
-    "CONSENT_GRANTED": "consent",
-    "CONSENT_REVOKED": "consent",
-    "PAYMENT_EXECUTED": "payment",
-    "SENSITIVE_DISCLOSURE": "agent_gateway",
-    "UTTERANCE": "transcript",
-}
 
 FIELDS = {
     "customer_id": "borrower-789",
